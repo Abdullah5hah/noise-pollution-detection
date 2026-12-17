@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noise monitor</title>
+<meta name="theme-color" content="#edf6fe">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b64be'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 13v6M13 9v14M18 12v8M23 6v20"/></svg>
+  <h1>Noise monitor</h1>
+</header>
+
+<main>
+  <section id="panel" class="panel" aria-label="Live reading">
+    <div id="idle" class="idle">
+      <div>
+        <h2>How loud is it where you are?</h2>
+        <p>Measure the noise around this device and find out what is making it.
+          Audio is analysed in memory and never stored.</p>
+      </div>
+      <div>
+        <h3 id="known-title">Sounds it knows</h3>
+        <ul id="known" class="known" aria-labelledby="known-title"></ul>
+      </div>
+    </div>
+
+    <div id="live" class="live" hidden>
+      <div>
+        <h2>Level now</h2>
+        <p class="reading"><span id="level">–</span><span id="unit" class="unit"></span></p>
+        <p id="band" class="band"></p>
+      </div>
+      <div>
+        <h2>Sound now</h2>
+        <p class="sound"><span id="sound-icon" class="icon"></span><span id="sound"></span></p>
+        <ul id="top" class="bars"></ul>
+      </div>
+      <div id="scale" class="scale" aria-hidden="true"></div>
+      <figure class="spectrum" aria-hidden="true">
+        <canvas id="spectrum"></canvas>
+        <figcaption><span>Low pitch</span><span>High pitch</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="controls">
+      <button id="toggle" class="primary" type="button">Start listening</button>
+      <p id="status" class="status" role="status">Not listening</p>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="card wide" aria-labelledby="chart-title">
+    <div class="row">
+      <h2 id="chart-title">Level over time</h2>
+      <fieldset id="minutes" class="periods">
+        <legend class="hidden">Period to show</legend>
+        <label><input type="radio" name="minutes" value="5" checked><span>5 min</span></label>
+        <label><input type="radio" name="minutes" value="15"><span>15 min</span></label>
+        <label><input type="radio" name="minutes" value="60"><span>1 hour</span></label>
+        <label><input type="radio" name="minutes" value="1440"><span>24 hours</span></label>
+      </fieldset>
+    </div>
+    <dl class="figures">
+      <div><dt>Average (Leq)</dt><dd id="leq">–</dd></div>
+      <div><dt>Loudest second</dt><dd id="max">–</dd></div>
+      <div><dt id="over-label">Time over limit</dt><dd id="over">–</dd></div>
+    </dl>
+    <div id="chart" class="chart"></div>
+    <p class="note"><a id="export" href="#">Download these readings (CSV)</a></p>
+  </section>
+
+  <section class="card" aria-labelledby="sounds-title">
+    <h2 id="sounds-title">Sounds detected</h2>
+    <ul id="sounds" class="bars"></ul>
+    <p id="sounds-note" class="note"></p>
+  </section>
+
+  <section class="card" aria-labelledby="file-title">
+    <h2 id="file-title">Identify a recording</h2>
+    <label id="drop" class="drop">
+      <input id="file" class="hidden" type="file" accept="audio/*">
+      <span><strong>Choose an audio file</strong> or drop it here</span>
+      <span class="note">WAV, MP3, FLAC or OGG</span>
+    </label>
+    <div id="file-output" role="status">
+      <p id="file-result" class="sound small"></p>
+      <ul id="file-top" class="bars"></ul>
+    </div>
+  </section>
+
+  <section class="card wide calibration" aria-labelledby="calibration-title">
+    <div>
+      <h2 id="calibration-title">Calibration</h2>
+      <p id="calibration-state"></p>
+      <p class="note">Play a steady sound, hold a sound level meter next to this
+        microphone and listen for a few seconds, then add its reading. Two or three
+        readings at different loudness give a better average.</p>
+    </div>
+    <form id="calibrate">
+      <label for="reference">Sound level meter reading, dB(A)</label>
+      <div class="inline">
+        <input id="reference" type="number" min="20" max="130" step="0.1" required>
+        <button type="submit">Add reading</button>
+        <button id="reset" class="quiet" type="button" hidden>Reset</button>
+      </div>
+      <p id="calibration-error" class="error" role="alert" hidden></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p id="accuracy"></p>
+  <p>The model knows ten city sounds. Anything else, such as speech, is reported as
+    uncertain or as the closest of the ten.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

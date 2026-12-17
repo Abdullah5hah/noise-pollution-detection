@@ -1,0 +1,40 @@
+{
+  "quiet_room": {
+    "streams": 500,
+    "best_guess_accuracy": 0.79,
+    "named": 0.776,
+    "accuracy_when_named": 0.8762886597938144,
+    "noise_only_named": 0.8,
+    "recall_per_class": {
+      "air_conditioner": 0.54,
+      "car_horn": 0.9,
+      "children_playing": 0.9,
+      "dog_bark": 0.94,
+      "drilling": 0.76,
+      "engine_idling": 0.58,
+      "gun_shot": 1.0,
+      "jackhammer": 0.64,
+      "siren": 0.76,
+      "street_music": 0.88
+    }
+  },
+  "noisy_room": {
+    "streams": 500,
+    "best_guess_accuracy": 0.714,
+    "named": 0.726,
+    "accuracy_when_named": 0.8181818181818182,
+    "noise_only_named": 0.8,
+    "recall_per_class": {
+      "air_conditioner": 0.56,
+      "car_horn": 0.78,
+      "children_playing": 0.88,
+      "dog_bark": 0.94,
+      "drilling": 0.72,
+      "engine_idling": 0.42,
+      "gun_shot": 0.88,
+      "jackhammer": 0.5,
+      "siren": 0.7,
+      "street_music": 0.76
+    }
+  }
+}
